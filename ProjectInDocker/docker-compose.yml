@@ -1,0 +1,22 @@
+services:
+  backend:
+    build: ./server
+    container_name: nodejs-backend
+    ports:
+      - "5000:5000"
+    environment:
+      MONGO_URI: "mongodb+srv://prashathhari2002:z4MY7rf8WbsECB6B@cluster1.5t7pqze.mongodb.net/?retryWrites=true&w=majority&appName=Cluster1"
+    volumes:
+      - ./server:/app
+      - /app/node_modules
+
+  frontend:
+    build: ./my-app
+    container_name: nextjs-frontend
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+    volumes:
+      - ./my-app:/app
+      - /app/node_modules
